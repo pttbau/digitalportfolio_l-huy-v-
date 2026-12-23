@@ -317,6 +317,61 @@
         ::-webkit-scrollbar-thumb { background: #F0B6C9; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #B83D67; }
 
+
+        /* =========================================================
+           PRINT / SAVE FULL PORTFOLIO AS PDF
+           ========================================================= */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+                color: #2D1520 !important;
+                overflow: visible !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .ambient-bg, .bg-editorial-pattern, header, footer, #toast-msg, #project-modal, .btn-rolling, #full-archive-pdf-box {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            .tab-panel {
+                display: block !important;
+                animation: none !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .tab-panel:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            .reveal-blur {
+                opacity: 1 !important;
+                filter: none !important;
+                transform: none !important;
+            }
+            .tilted-strip-card {
+                transform: none !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .glass-card, .glass-card-strong, .hero-editorial-bg {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-cover-header {
+                display: block !important;
+                border-bottom: 2px solid #B83D67;
+                padding-bottom: 12px;
+                margin-bottom: 20px;
+            }
+        }
+        .print-cover-header { display: none; }
+
         /* Respect user's reduced-motion preference */
         @media (prefers-reduced-motion: reduce) {
             .ambient-orb { animation: none; }
@@ -355,11 +410,21 @@
                     Tổng kết
                 </button>
             </nav>
+            <button onclick="exportFullPortfolioPdf()" title="Xuất toàn bộ portfolio (3 tab + 6 bài) sang PDF để lưu trữ" class="shrink-0 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold bg-primary text-white hover:bg-ink transition shadow-sm flex items-center gap-1.5">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M20 21H4"/></svg>
+                <span class="hidden md:inline">Lưu PDF cả web</span>
+                <span class="md:hidden">PDF</span>
+            </button>
         </div>
     </header>
 
     <!-- Main Container -->
     <main class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto min-h-screen relative z-10">
+        <div class="print-cover-header">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#B83D67;text-transform:uppercase;letter-spacing:0.12em;">Bản lưu trữ hồ sơ học phần · VNU1001 · Lớp QHX 9</div>
+            <div style="font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:#2D1520;margin-top:4px;">Portfolio Cá Nhân — Lê Huy Vũ (MSSV: 25031753)</div>
+            <div style="font-size:12px;color:#5A3A48;margin-top:2px;">Quản trị dịch vụ du lịch và lữ hành · Trường ĐH KHXH&amp;NV – ĐHQGHN · Bao gồm 3 phần &amp; 6 bài thực hành (1.4–6.4)</div>
+        </div>
 
         <!-- TAB 1: GIỚI THIỆU -->
         <section id="tab-home" class="tab-panel active">
@@ -536,6 +601,26 @@
                     </div>
                 </div>
 
+                <div id="full-archive-pdf-box" class="glass-card rounded-3xl p-6 sm:p-8 mb-8 reveal-blur flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-primary/30">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="w-2 h-2 rounded-full bg-primary"></span>
+                            <span class="font-mono text-[11px] uppercase tracking-widest text-primary font-semibold">Lưu trữ hồ sơ &amp; Căn cứ điểm</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-medium text-ink">Lưu PDF toàn bộ Portfolio VNU1001</h3>
+                        <p class="text-sm text-ink/80 mt-1">Tự động mở rộng cả 3 phần (Giới thiệu, 6 Dự án 1.4–6.4, Tổng kết &amp; 6 nguyên tắc AI) và gọi hộp thoại in/lưu PDF để lưu trữ hồ sơ cá nhân.</p>
+                    </div>
+                    <button onclick="exportFullPortfolioPdf()" class="btn-rolling bg-primary text-white hover:bg-ink shadow-md shrink-0">
+                        <span class="btn-rolling-text">
+                            <span>Lưu PDF cả web ↓</span>
+                            <span>Lưu PDF cả web ↓</span>
+                        </span>
+                        <span class="btn-rolling-badge bg-white text-primary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M20 21H4"/></svg>
+                        </span>
+                    </button>
+                </div>
+
                 <div class="rounded-3xl p-7 sm:p-9 bg-primary text-white relative overflow-hidden reveal-blur shadow-xl border border-white/25">
                     <div class="flex items-center gap-2 mb-4">
                         <span class="w-2 h-2 rounded-full bg-surface"></span>
@@ -618,16 +703,16 @@
     </footer>
 
     <script>
-         const PDF_SOURCES = {
-    1: "PDF_SOURCES/1.4. Thao tác cơ bản với tệp tin và thư mục.pdf",
-    2: "PDF_SOURCES/2.4. Tìm kiếm và đánh giá thông tin học thuật.pdf",
-    3: "PDF_SOURCES/3.4. Viết prompt hiệu quả cho các tác vụ học tập.pdf",
-    4: "PDF_SOURCES/4.4. Sử dụng công cụ hợp tác trực tuyến.pdf",
-    5: "PDF_SOURCES/5.4. Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung số.pdf",
-    6: "PDF_SOURCES/6.4. Sử dụng AI có trách nhiệm.pdf"
-};
-       
-      const projectsData = [
+        const PDF_SOURCES = {
+            1: "PDF_SOURCES/1.4. Thao tác cơ bản với tệp tin và thư mục.pdf",
+            2: "PDF_SOURCES/2.4. Tìm kiếm và đánh giá thông tin học thuật.pdf",
+            3: "PDF_SOURCES/3.4.Viết prompt hiệu quả cho các tác vụ học tập.pdf",
+            4: "PDF_SOURCES/4.4. Sử dụng công cụ hợp tác trực tuyến.pdf",
+            5: "PDF_SOURCES/5.4.Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung số.pdf",
+            6: "PDF_SOURCES/6.4. Sử dụng AI có trách nhiệm.pdf"
+        };
+
+        const projectsData = [
             {
                 id: 1, num: "01", code: "Bài 1.4",
                 pdfName: "1.4. Thao tác cơ bản với tệp tin và thư mục.pdf",
@@ -1028,6 +1113,19 @@
                 el.classList.remove('is-visible');
                 observer.observe(el);
             });
+        }
+
+
+        function exportFullPortfolioPdf() {
+            renderTiltedStrip();
+            renderNumberedIndex('all');
+            renderProjectsGrid('all');
+            renderMatrixTable();
+            document.querySelectorAll('.reveal-blur').forEach(el => el.classList.add('is-visible'));
+            showToast('Đang chuẩn bị bản PDF toàn bộ website (chọn "Save as PDF" / "Lưu dưới dạng PDF")...');
+            setTimeout(() => {
+                window.print();
+            }, 220);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
