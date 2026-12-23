@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lê Huy Vũ · Portfolio VNU1001</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Fraunces, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canvas: '#FFF5F7',
+                        surface: '#FFE4EC',
+                        borderRose: '#F4C2D2',
+                        ink: '#2D1520',
+                        primary: '#B83D67',
+                        accent: '#D95B86',
+                    },
+                    fontFamily: {
+                        display: ['Fraunces', 'Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           1. BACKGROUND LAYER: MESH GRADIENT (Hồng phấn, Kem ấm, Trắng sứ)
+           ========================================================= */
+        body {
+            background-color: #FFF7F5;
+            background-image:
+                radial-gradient(at 8% 12%, rgba(255, 214, 226, 0.72) 0px, transparent 52%),
+                radial-gradient(at 88% 8%, rgba(255, 236, 218, 0.68) 0px, transparent 50%),
+                radial-gradient(at 52% 48%, rgba(255, 252, 250, 0.92) 0px, transparent 60%),
+                radial-gradient(at 15% 85%, rgba(255, 228, 236, 0.65) 0px, transparent 52%),
+                radial-gradient(at 92% 88%, rgba(248, 200, 218, 0.58) 0px, transparent 55%);
+            background-attachment: fixed;
+            color: #2D1520;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================================
+           2. DECORATIVE ELEMENTS: AMBIENT BLUR ORBS (Chuyển động cực chậm)
+           ========================================================= */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(85px);
+            opacity: 0.55;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 44vw;
+            height: 44vw;
+            max-width: 560px;
+            max-height: 560px;
+            top: -12%;
+            left: -10%;
+            background: radial-gradient(circle, #FFD1E0 0%, #FFE4EC 60%, transparent 100%);
+            animation: floatOrbOne 28s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            width: 42vw;
+            height: 42vw;
+            max-width: 520px;
+            max-height: 520px;
+            top: 22%;
+            right: -12%;
+            background: radial-gradient(circle, #FFE5CF 0%, #FFF2E6 65%, transparent 100%);
+            animation: floatOrbTwo 34s ease-in-out infinite alternate;
+        }
+
+        .orb-3 {
+            width: 38vw;
+            height: 38vw;
+            max-width: 480px;
+            max-height: 480px;
+            bottom: -14%;
+            left: 24%;
+            background: radial-gradient(circle, #F9C6D9 0%, #FFE8F0 65%, transparent 100%);
+            animation: floatOrbThree 32s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrbOne {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(55px, 40px) scale(1.06); }
+            100% { transform: translate(20px, 75px) scale(0.96); }
+        }
+
+        @keyframes floatOrbTwo {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(-50px, 45px) scale(1.05); }
+            100% { transform: translate(-25px, -35px) scale(0.98); }
+        }
+
+        @keyframes floatOrbThree {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(45px, -40px) scale(1.08); }
+            100% { transform: translate(-35px, -20px) scale(0.95); }
+        }
+
+        /* =========================================================
+           3. TEXTURE / PATTERN: EDITORIAL DOT GRID (Opacity ~0.04)
+           ========================================================= */
+        .bg-editorial-pattern {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.042;
+            background-image:
+                radial-gradient(#B83D67 1.15px, transparent 1.15px),
+                linear-gradient(to right, rgba(184, 61, 103, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(184, 61, 103, 0.25) 1px, transparent 1px);
+            background-size: 26px 26px, 104px 104px, 104px 104px;
+            background-position: -1px -1px, 0 0, 0 0;
+        }
+
+        /* =========================================================
+           4. GLASSMORPHISM FOR NAVBAR, HERO & CARDS
+           ========================================================= */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 12px 32px -12px rgba(184, 61, 103, 0.14),
+                0 0 0 1px rgba(244, 194, 210, 0.45);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow:
+                0 16px 40px -20px rgba(184, 61, 103, 0.16),
+                0 0 0 1px rgba(244, 194, 210, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .glass-card-strong {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 10px 28px -14px rgba(184, 61, 103, 0.12),
+                0 0 0 1px rgba(244, 194, 210, 0.48);
+        }
+
+        /* Hero Banner retaining Travel Image Blend + Glass Edge */
+        .hero-editorial-bg {
+            position: relative;
+            border-radius: 2.25rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background:
+                linear-gradient(96deg, rgba(255, 250, 251, 0.95) 0%, rgba(255, 245, 247, 0.86) 44%, rgba(255, 228, 236, 0.36) 74%, rgba(255, 245, 247, 0.16) 100%),
+                url('./hero-bg.png') center right / cover no-repeat,
+                linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 228, 236, 0.72) 55%, rgba(255, 236, 220, 0.65) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow:
+                0 24px 60px -24px rgba(184, 61, 103, 0.2),
+                0 0 0 1px rgba(244, 194, 210, 0.55);
+        }
+
+        @media (max-width: 768px) {
+            .hero-editorial-bg {
+                background:
+                    linear-gradient(180deg, rgba(255, 250, 251, 0.94) 0%, rgba(255, 245, 247, 0.86) 62%, rgba(255, 228, 236, 0.62) 100%),
+                    url('./hero-bg.png') center / cover no-repeat,
+                    linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 228, 236, 0.72) 100%);
+            }
+        }
+
+        /* Animations & Micro-interactions */
+        .reveal-blur {
+            opacity: 0;
+            filter: blur(8px);
+            transform: translateY(20px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, filter, transform;
+        }
+        .reveal-blur.is-visible {
+            opacity: 1;
+            filter: blur(0px);
+            transform: translateY(0);
+        }
+
+        .btn-rolling {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-radius: 999px;
+            padding: 0.4rem 0.45rem 0.4rem 1.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            border: 1px solid rgba(244, 194, 210, 0.85);
+        }
+        .btn-rolling-text {
+            position: relative;
+            display: inline-flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: 1.35em;
+            line-height: 1.35em;
+        }
+        .btn-rolling-text span {
+            display: block;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-rolling:hover .btn-rolling-text span {
+            transform: translateY(-100%);
+        }
+        .btn-rolling-badge {
+            width: 2.35rem;
+            height: 2.35rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                        background-color 0.35s ease,
+                        color 0.35s ease;
+        }
+        .btn-rolling:hover .btn-rolling-badge {
+            transform: rotate(45deg);
+        }
+
+        .tilted-strip-card {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.3s ease,
+                        background-color 0.3s ease;
+            transform-origin: center center;
+        }
+        .tilted-strip-card:hover {
+            transform: rotate(0deg) translateY(-12px) scale(1.03) !important;
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 24px 48px -12px rgba(184, 61, 103, 0.22);
+            z-index: 20;
+            border-color: #B83D67;
+        }
+
+        .index-item {
+            transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease, color 0.35s ease, background-color 0.35s ease;
+        }
+        .index-list:hover .index-item:not(:hover):not(.is-active) {
+            opacity: 0.42;
+            filter: blur(0.8px);
+        }
+        .index-item.is-active {
+            opacity: 1 !important;
+            filter: blur(0px) !important;
+            color: #B83D67;
+        }
+
+        .detail-modal-backdrop {
+            background: rgba(45, 21, 32, 0.42);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .sticky-stack-card {
+            position: sticky;
+            top: 1.5rem;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeUpPanel 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+        @keyframes fadeUpPanel {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #toast-msg {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #FFF5F7; }
+        ::-webkit-scrollbar-thumb { background: #F0B6C9; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #B83D67; }
+
+        /* Respect user's reduced-motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-orb { animation: none; }
+        }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-white">
+    <!-- Ambient Blur Orbs Layer -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+    </div>
+
+    <!-- Subtle Editorial Dot & Grid Pattern Layer -->
+    <div class="bg-editorial-pattern" aria-hidden="true"></div>
+
+    <!-- Floating Glassmorphism Pill Top Navigation Bar -->
+    <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto glass-nav rounded-full px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
+            <button onclick="switchTab('home')" class="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full hover:bg-white/60 transition text-left shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent inline-block shadow-sm"></span>
+                <span class="font-display font-semibold text-sm sm:text-base tracking-tight text-ink">
+                    Lê Huy Vũ <span class="hidden sm:inline font-mono text-xs text-primary font-medium ml-1">· VNU1001</span>
+                </span>
+            </button>
+
+            <nav class="flex items-center gap-1 bg-white/55 p-1 rounded-full border border-borderRose/70" aria-label="Điều hướng chính">
+                <button data-tab="home" onclick="switchTab('home')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 bg-primary text-white shadow-sm">
+                    Giới thiệu
+                </button>
+                <button data-tab="projects" onclick="switchTab('projects')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 text-ink/80 hover:text-primary">
+                    Dự án <span class="hidden sm:inline font-mono text-[11px] opacity-85">(1.4–6.4)</span>
+                </button>
+                <button data-tab="reflection" onclick="switchTab('reflection')" class="nav-pill px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 text-ink/80 hover:text-primary">
+                    Tổng kết
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto min-h-screen relative z-10">
+
+        <!-- TAB 1: GIỚI THIỆU -->
+        <section id="tab-home" class="tab-panel active">
+            <!-- Hero Banner with Custom Rose-Cream Travel Background -->
+            <div class="hero-editorial-bg px-6 sm:px-10 md:px-14 py-10 sm:py-14 mb-12 reveal-blur">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <span class="w-2 h-2 rounded-full bg-accent"></span>
+                        <span class="font-mono text-xs uppercase tracking-[0.16em] text-primary font-semibold">
+                            Hồ sơ năng lực số · Học phần VNU1001 · Lớp QHX 9
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-medium tracking-tight text-ink leading-[1.05] mb-5">
+                        Lê Huy Vũ
+                    </h1>
+
+                    <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono text-ink/90 mb-6">
+                        <span class="px-3.5 py-1.5 rounded-full bg-white/80 border border-white/95 shadow-sm backdrop-blur-md">MSSV: 25031753</span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white/80 border border-white/95 shadow-sm backdrop-blur-md">Quản trị dịch vụ du lịch và lữ hành</span>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white/80 border border-white/95 shadow-sm backdrop-blur-md">Trường ĐH KHXH&amp;NV – ĐHQGHN</span>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-ink/90 leading-relaxed mb-6">
+                        Xin chào! Tôi là sinh viên năm nhất yêu thích <span class="text-primary font-semibold">du lịch khám phá</span>, tận hưởng cuộc sống và hướng đến một <span class="text-accent font-semibold">nhịp sống nhẹ nhàng, gọn gàng, không phải suy nghĩ quá nhiều</span>. Trang portfolio này ghi lại hành trình làm chủ công nghệ số và trí tuệ nhân tạo qua 6 bài thực hành kèm đầy đủ tệp PDF minh chứng.
+                    </p>
+
+                    <div class="inline-block px-4 py-2 rounded-2xl bg-white/75 border border-white/90 text-sm italic text-primary font-display mb-8 backdrop-blur-md shadow-sm">
+                        “Công nghệ hỗ trợ hành trình – con người tạo nên ký ức”
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <button onclick="switchTab('projects')" class="btn-rolling bg-primary text-white hover:bg-ink shadow-md">
+                            <span class="btn-rolling-text">
+                                <span>Khám phá Dự án (1.4 – 6.4)</span>
+                                <span>Khám phá Dự án (1.4 – 6.4)</span>
+                            </span>
+                            <span class="btn-rolling-badge bg-white text-primary">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </span>
+                        </button>
+
+                        <button onclick="switchTab('reflection')" class="btn-rolling bg-white/80 text-ink hover:bg-accent hover:text-white backdrop-blur-md shadow-sm">
+                            <span class="btn-rolling-text">
+                                <span>Xem Tổng kết &amp; 6 Nguyên tắc AI</span>
+                                <span>Xem Tổng kết &amp; 6 Nguyên tắc AI</span>
+                            </span>
+                            <span class="btn-rolling-badge bg-surface text-primary">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-20 reveal-blur">
+                <article class="glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                            <span class="font-mono text-[11px] uppercase tracking-widest text-primary font-semibold">Định hướng cá nhân</span>
+                        </div>
+                        <h2 class="font-display text-2xl font-medium mb-3 text-ink">Mục tiêu học tập &amp; phát triển</h2>
+                        <p class="text-ink/85 leading-relaxed">
+                            Ứng dụng công nghệ số và AI để giảm thao tác thủ công lặp lại, từ đó dành trọn tâm trí cho những giá trị cốt lõi không thể thay thế trong ngành du lịch: <strong>tư duy phản biện</strong>, <strong>kỹ năng giao tiếp</strong>, <strong>kể chuyện văn hóa</strong> và <strong>năng lực phục vụ con người</strong>.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                            <span class="font-mono text-[11px] uppercase tracking-widest text-primary font-semibold">Giá trị minh chứng</span>
+                        </div>
+                        <h2 class="font-display text-2xl font-medium mb-3 text-ink">Mục tiêu của Portfolio này</h2>
+                        <p class="text-ink/85 leading-relaxed">
+                            Hệ thống hóa 6 bài thực hành (1.4 – 6.4) thành một hồ sơ năng lực số có cấu trúc rõ ràng, <strong>tải trực tiếp file PDF báo cáo gốc về máy ở từng bài</strong> và <strong>minh bạch mức độ hỗ trợ của AI</strong> để giảng viên lẫn nhà tuyển dụng dễ dàng đối chiếu.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="pt-4 pb-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal-blur">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2 h-2 rounded-full bg-primary"></span>
+                            <span class="font-mono text-xs uppercase tracking-[0.16em] text-primary font-semibold">Bản đồ năng lực số</span>
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-medium text-ink">6 năng lực cốt lõi</h2>
+                    </div>
+                    <p class="text-sm text-ink/75 max-w-xs">
+                        Chạm hoặc di chuột vào từng thẻ để làm thẳng, sau đó nhấn để mở chi tiết &amp; tải file PDF bài thực hành.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 px-1 py-4" id="tilted-competencies-grid"></div>
+            </div>
+        </section>
+
+        <!-- TAB 2: DỰ ÁN -->
+        <section id="tab-projects" class="tab-panel">
+            <div class="mb-12 reveal-blur">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="w-2 h-2 rounded-full bg-accent"></span>
+                    <span class="font-mono text-xs uppercase tracking-[0.16em] text-primary font-semibold">Kho minh chứng thực hành &amp; PDF đính kèm</span>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <h2 class="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight">Dự án VNU1001</h2>
+                        <p class="text-ink/80 mt-3 max-w-xl">
+                            Chọn nhanh theo chỉ mục số (01 – 06) để lọc bài học, xem nội dung chi tiết hoặc bấm <strong>Tải file PDF ↓</strong> để tải trực tiếp tệp gốc về máy (không mở xem trước).
+                        </p>
+                    </div>
+                    <button onclick="filterProjects('all')" id="btn-filter-all" class="self-start md:self-auto px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider bg-primary text-white transition hover:bg-ink shadow-sm">
+                        Tất cả (06)
+                    </button>
+                </div>
+            </div>
+
+            <div class="index-list grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-12 pb-8 border-b border-borderRose/80 reveal-blur" id="numbered-index-selector"></div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid"></div>
+        </section>
+
+        <!-- TAB 3: TỔNG KẾT -->
+        <section id="tab-reflection" class="tab-panel">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-12 reveal-blur">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                        <span class="font-mono text-xs uppercase tracking-[0.16em] text-primary font-semibold">Tổng kết học phần</span>
+                    </div>
+                    <h2 class="font-display text-4xl sm:text-5xl font-medium text-ink tracking-tight mb-4">Hành trình &amp; Chiêm nghiệm</h2>
+                    <p class="text-lg text-ink/85 leading-relaxed">
+                        Nhìn lại chuỗi 6 bài tập từ Bài 1.4 đến Bài 6.4, mỗi bài không tồn tại rời rạc mà liên kết chặt chẽ như một chuỗi giá trị năng lực số hoàn chỉnh, phục vụ trực tiếp cho định hướng ngành Quản trị dịch vụ du lịch và lữ hành.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-12 reveal-blur">
+                    <div class="glass-card rounded-3xl p-7">
+                        <span class="font-mono text-xs uppercase tracking-widest text-primary font-semibold block mb-3">Điểm tâm đắc nhất</span>
+                        <h3 class="font-display text-2xl font-medium mb-3 text-ink">Thiết kế quy trình &amp; giữ chất người</h3>
+                        <p class="text-ink/85 text-sm leading-relaxed">
+                            Từ việc sắp xếp cây thư mục gọn gàng ở Bài 1.4, thực nghiệm prompt làng gốm Bát Tràng ở Bài 3.4, đến thông điệp <em>“AI hỗ trợ hành trình – con người tạo nên ký ức”</em> ở Bài 5.4, tất cả đều khẳng định công nghệ tối ưu thời gian để con người chăm sóc trải nghiệm du khách tốt hơn.
+                        </p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-7">
+                        <span class="font-mono text-xs uppercase tracking-widest text-primary font-semibold block mb-3">Thách thức gặp phải</span>
+                        <h3 class="font-display text-2xl font-medium mb-3 text-ink">Kiểm chứng dữ kiện &amp; tính chính xác</h3>
+                        <p class="text-ink/85 text-sm leading-relaxed">
+                            AI có thể diễn đạt trôi chảy nhưng đôi khi tạo ra thông tin chưa có nguồn hoặc lỗi tiếng Việt khi thiết kế tự động. Vì vậy, người học bắt buộc phải đối chiếu dữ kiện với nguồn chính thống như 11 tài liệu học thuật ở Bài 2.4 và giữ kỷ luật biên tập thủ công.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 sm:p-8 mb-12 reveal-blur">
+                    <div class="flex items-center gap-2 mb-5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        <h3 class="font-display text-2xl font-medium text-ink">Bảng tổng hợp tiến trình năng lực số</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="border-b border-borderRose font-mono text-xs uppercase text-primary">
+                                    <th class="py-3 pr-4">Bài tập</th>
+                                    <th class="py-3 pr-4">Tầng năng lực số</th>
+                                    <th class="py-3 pr-4">Giá trị cốt lõi</th>
+                                    <th class="py-3 text-right">PDF</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-borderRose/60" id="matrix-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl p-7 sm:p-9 bg-primary text-white relative overflow-hidden reveal-blur shadow-xl border border-white/25">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="w-2 h-2 rounded-full bg-surface"></span>
+                        <span class="font-mono text-xs uppercase tracking-[0.16em] text-white/90">Cam kết liêm chính &amp; Đạo đức AI</span>
+                    </div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-medium mb-4">6 nguyên tắc cá nhân khi sử dụng AI</h3>
+                    <p class="text-white/90 leading-relaxed mb-6 text-sm sm:text-base">
+                        Dựa trên Quyết định số 3499/QĐ-ĐHQGHN (07/07/2025) và Khung năng lực AI 6 miền của Trường ĐH KHXH&amp;NV (2025), tôi cam kết thực hiện 6 nguyên tắc:
+                    </p>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 border border-white/25">
+                            <div class="font-mono font-semibold text-white mb-1">01 · Tư duy trước</div>
+                            <p class="text-white/90 text-xs leading-relaxed">Tự đọc đề, xác định yêu cầu và thử hướng giải quyết trước khi hỏi công cụ AI.</p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 border border-white/25">
+                            <div class="font-mono font-semibold text-white mb-1">02 · Kiểm chứng</div>
+                            <p class="text-white/90 text-xs leading-relaxed">Đối chiếu thông tin quan trọng với tài liệu gốc; không dùng số liệu chưa xác minh.</p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 border border-white/25">
+                            <div class="font-mono font-semibold text-white mb-1">03 · Minh bạch</div>
+                            <p class="text-white/90 text-xs leading-relaxed">Khai báo rõ mức độ hỗ trợ của ChatGPT, Gemini, Canva AI khi được yêu cầu.</p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 border border-white/25">
+                            <div class="font-mono font-semibold text-white mb-1">04 · Bản quyền</div>
+                            <p class="text-white/90 text-xs leading-relaxed">Ghi nhận nguồn tài liệu, hình ảnh và ý tưởng; không sao chép tùy tiện.</p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 border border-white/25">
+                            <div class="font-mono font-semibold text-white mb-1">05 · Bảo mật</div>
+                            <p class="text-white/90 text-xs leading-relaxed">Không đưa mật khẩu, dữ liệu riêng tư hay tài liệu mật lên công cụ AI.</p>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 border border-white/25">
+                            <div class="font-mono font-semibold text-white mb-1">06 · Tuân thủ</div>
+                            <p class="text-white/90 text-xs leading-relaxed">Tìm hiểu và tuân thủ nghiêm ngặt quy định sử dụng AI của từng môn học.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 detail-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="glass-card-strong w-full max-w-4xl max-h-[90vh] rounded-[2rem] shadow-2xl flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between px-6 sm:px-8 py-4 bg-white/65 border-b border-borderRose/70 shrink-0">
+                <div class="flex items-center gap-3">
+                    <span id="modal-index" class="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-primary text-white">01</span>
+                    <span id="modal-code" class="font-mono text-xs uppercase tracking-wider text-ink/85">Bài 1.4</span>
+                </div>
+                <button onclick="closeProjectModal()" class="w-9 h-9 rounded-full bg-white/80 hover:bg-primary hover:text-white border border-borderRose flex items-center justify-center transition" aria-label="Đóng chi tiết">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1" id="modal-body"></div>
+
+            <div class="flex items-center justify-between px-6 sm:px-8 py-4 bg-white/65 border-t border-borderRose/70 shrink-0">
+                <button id="modal-prev-btn" onclick="navigateModal(-1)" class="flex items-center gap-2 text-xs sm:text-sm font-medium text-ink/85 hover:text-primary transition px-3 py-1.5 rounded-full hover:bg-white/80">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                    <span>Bài trước</span>
+                </button>
+                <span class="font-mono text-xs text-ink/60 hidden sm:inline">Dùng phím ← / → để chuyển nhanh</span>
+                <button id="modal-next-btn" onclick="navigateModal(1)" class="flex items-center gap-2 text-xs sm:text-sm font-medium text-ink/85 hover:text-primary transition px-3 py-1.5 rounded-full hover:bg-white/80">
+                    <span>Bài tiếp theo</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Toast Notification -->
+    <div id="toast-msg" class="fixed bottom-6 right-6 z-[60] pointer-events-none opacity-0 translate-y-4 bg-ink text-white px-4 py-3 rounded-2xl shadow-xl border border-primary/40 flex items-center gap-2.5 text-xs sm:text-sm font-medium max-w-sm">
+        <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
+        <span id="toast-text">Đang tải file PDF...</span>
+    </div>
+
+    <footer class="relative z-10 border-t border-borderRose/70 py-8 px-4 sm:px-6 text-center bg-white/40 backdrop-blur-md">
+        <p class="font-mono text-xs text-ink/75">
+            © 2026 Lê Huy Vũ · MSSV 25031753 · Lớp QHX 9 · Học phần VNU1001 (Trường ĐH KHXH&amp;NV – ĐHQGHN)
+        </p>
+    </footer>
+
+    <script>
+        const PDF_SOURCES = {
+            1: "1.4. Thao tác cơ bản với tệp tin và thư mục_2.pdf",
+            2: "2.4. Tìm kiếm và đánh giá thông tin học thuật_2.pdf",
+            3: "3.4.Viết prompt hiệu quả cho các tác vụ học tập_2.pdf",
+            4: "4.4. Sử dụng công cụ hợp tác trực tuyến_2.pdf",
+            5: "5.4.Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung số_2.pdf",
+            6: "6.4. Sử dụng AI có trách nhiệm_2.pdf"
+        };
+
+        const projectsData = [
+            {
+                id: 1, num: "01", code: "Bài 1.4",
+                pdfName: "1.4. Thao tác cơ bản với tệp tin và thư mục.pdf",
+                shortLabel: "Hạ tầng", tilt: "-2.5deg", status: "Hoàn thành",
+                statusColor: "bg-primary text-white",
+                tools: "Windows File Explorer (Win + E)",
+                title: "Thao tác cơ bản với tệp tin và thư mục",
+                subtitle: "Hạ tầng & Quản trị tệp tin trên Windows",
+                summary: "Tổ chức cây thư mục ThucHanh_LeHuyVu / TaiLieu, thao tác sao chép, di chuyển, xóa tạm (Recycle Bin), khôi phục (Restore) và xóa vĩnh viễn.",
+                goal: "Nắm vững và thực hiện thành thạo các thao tác quản lý dữ liệu cơ bản trên hệ điều hành Windows bằng File Explorer (Win + E): tạo thư mục gốc và thư mục con, tạo tệp văn bản, đổi tên, sao chép, di chuyển, xóa tạm thời, khôi phục và xóa vĩnh viễn.",
+                steps: [
+                    "Khởi tạo cây thư mục cá nhân chuẩn: <code>ThucHanh_LeHuyVu</code> và thư mục con <code>TaiLieu</code>.",
+                    "Tạo và quản lý các tệp văn bản: <code>GhiChu.txt</code>, <code>GhiChuQuanTrong.txt</code> và <code>DiChuyen.txt</code>.",
+                    "Thực hành tổ hợp phím: <strong>Ctrl + C / Ctrl + V</strong> (sao chép bản sao độc lập) và <strong>Ctrl + X / Ctrl + V</strong> (di chuyển tệp khỏi vị trí cũ).",
+                    "Phân biệt vòng đời dữ liệu: xóa tạm vào <strong>Recycle Bin</strong> (dùng <strong>Restore</strong> khôi phục) và xóa vĩnh viễn bằng <strong>Shift + Delete</strong>."
+                ],
+                takeaway: "Xây dựng nền móng quản lý dữ liệu cá nhân khoa học, giúp dễ dàng tìm kiếm và phân loại tài liệu cho các học phần sau, hạn chế ghi đè hoặc mất tệp."
+            },
+            {
+                id: 2, num: "02", code: "Bài 2.4",
+                pdfName: "2.4. Tìm kiếm và đánh giá thông tin học thuật.pdf",
+                shortLabel: "Dữ liệu", tilt: "2deg", status: "Hoàn thành",
+                statusColor: "bg-primary text-white",
+                tools: "Google Scholar, Scopus, Google Books",
+                title: "Tìm kiếm và đánh giá thông tin học thuật",
+                subtitle: "Khai thác tri thức chuyên ngành du lịch",
+                summary: "Thu thập 11 tài liệu (9 bài báo khoa học, 1 sách của Kotler và cộng sự, 1 nguồn UN Tourism) từ Google Scholar, Scopus, Tourism Management.",
+                goal: "Tìm kiếm và thu thập tài liệu học thuật uy tín phục vụ đề tài: “Nghiên cứu sự ảnh hưởng của chất lượng dịch vụ, hình ảnh điểm đến, giá trị cảm nhận và trải nghiệm du lịch đến sự hài lòng và ý định quay trở lại của khách du lịch”.",
+                steps: [
+                    "Khai thác cơ sở dữ liệu uy tín: <strong>Google Scholar</strong>, <strong>Scopus</strong>, tạp chí <strong>Tourism Management</strong>, <strong>Google Books</strong> và kho dữ liệu mở.",
+                    "Tổng hợp đủ <strong>11 tài liệu tham khảo</strong> gồm: 9 bài báo khoa học, 1 sách chuyên ngành của <strong>Kotler và cộng sự</strong> và 1 nguồn mở từ <strong>UN Tourism</strong>.",
+                    "Đánh giá độ tin cậy theo 5 tiêu chí: Tính chính xác, Thẩm quyền tác giả, Tính khách quan, Tính cập nhật và Phạm vi phù hợp."
+                ],
+                takeaway: "Năng lực tìm kiếm đúng nguồn và kiểm chứng theo 5 tiêu chí giúp bài nghiên cứu ngành du lịch có độ tin cậy cao và đảm bảo trung thực học thuật."
+            },
+            {
+                id: 3, num: "03", code: "Bài 3.4",
+                pdfName: "3.4. Viết prompt hiệu quả cho các tác vụ học tập.pdf",
+                shortLabel: "AI & Prompt", tilt: "-1.5deg", status: "Hoàn thành",
+                statusColor: "bg-primary text-white",
+                tools: "ChatGPT – OpenAI",
+                title: "Viết prompt hiệu quả cho các tác vụ học tập",
+                subtitle: "Giao tiếp kỹ thuật số · Chủ đề Làng gốm Bát Tràng",
+                summary: "So sánh 3 cấp độ prompt trên ChatGPT (cơ bản / cải tiến / nâng cao), gán vai trò giảng viên – nghệ nhân và tạo 10 câu trắc nghiệm phân tầng.",
+                goal: "Đánh giá sự khác biệt về chất lượng đầu ra giữa các cấp độ câu lệnh trên ChatGPT, xác định nguyên nhân khiến prompt hiệu quả và rèn nguyên tắc sử dụng AI hỗ trợ học tập có hệ thống.",
+                steps: [
+                    "Lựa chọn chủ đề văn hóa – du lịch: <strong>làng nghề gốm sứ Bát Tràng</strong> trên công cụ <strong>ChatGPT – OpenAI</strong>.",
+                    "So sánh 3 cấp độ prompt: <em>Cơ bản</em> → <em>Cải tiến</em> → <em>Nâng cao</em> khi tóm tắt tài liệu và phân tích quy trình sản xuất gốm.",
+                    "Gán vai trò cụ thể: <strong>giảng viên chuyên ngành thủ công mỹ nghệ / nghệ nhân</strong>, kèm yêu cầu “không tự tạo thông số kỹ thuật khi không có căn cứ”.",
+                    "Tạo bộ <strong>10 câu hỏi trắc nghiệm</strong> phân tầng rõ ràng: <strong>3 câu nhận biết – 4 câu thông hiểu – 3 câu vận dụng</strong> kèm đáp án và giải thích ngắn gọn."
+                ],
+                takeaway: "Một prompt hiệu quả cần rõ mục tiêu, vai trò AI, bối cảnh người đọc, định dạng đầu ra và ràng buộc kiểm chứng dữ kiện; prompt dài hơn chưa chắc tốt hơn nếu thiếu trọng tâm."
+            },
+            {
+                id: 4, num: "04", code: "Bài 4.4",
+                pdfName: "4.4. Sử dụng công cụ hợp tác trực tuyến.pdf",
+                shortLabel: "Cộng tác", tilt: "2.5deg", status: "Hoàn thành",
+                statusColor: "bg-primary text-white",
+                tools: "Trello, Google Docs/Drive, MS Teams",
+                title: "Sử dụng công cụ hợp tác trực tuyến",
+                subtitle: "Phối hợp & Quản trị dự án nhóm trong 1 tuần",
+                summary: "Vận hành Trello (3 cột trạng thái), Google Docs đồng soạn thảo, Google Drive lưu trữ phân quyền và Microsoft Teams kèm nhật ký 7 ngày.",
+                goal: "Hoàn thành nhiệm vụ cá nhân đúng thời hạn, phối hợp nhịp nhàng với các thành viên trong nhóm, hạn chế thất lạc tài liệu và lưu lại nhật ký minh chứng làm việc rõ ràng theo từng ngày.",
+                steps: [
+                    "<strong>Ngày 1 – 2 (Trello, Teams):</strong> Tiếp nhận, kiểm tra nhiệm vụ và theo dõi tiến độ theo 3 cột trạng thái (Cần làm – Đang làm – Đã xong).",
+                    "<strong>Ngày 3 – 5 (Google Docs, Teams):</strong> Viết nội dung tài liệu chung, trao đổi thảo luận với nhóm, chỉnh sửa và hoàn thiện nội dung.",
+                    "<strong>Ngày 6 – 7 (Google Drive, Trello):</strong> Sắp xếp, lưu trữ tài liệu vào từng thư mục chia sẻ và kiểm tra tổng hợp công việc."
+                ],
+                takeaway: "Phát huy đúng vai trò chuyên biệt của từng công cụ (Trello quản lý tiến độ, Docs cộng tác, Drive lưu trữ, Teams giao tiếp) và chủ động trao đổi là chìa khóa giúp dự án nhóm vận hành suôn sẻ."
+            },
+            {
+                id: 5, num: "05", code: "Bài 5.4",
+                pdfName: "5.4. Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung số.pdf",
+                shortLabel: "Sáng tạo", tilt: "-2deg", status: "Hoàn thành",
+                statusColor: "bg-primary text-white",
+                tools: "ChatGPT, Google Gemini, Canva AI",
+                title: "Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung số",
+                subtitle: "Infographic dọc “AI và tương lai ngành Du lịch”",
+                summary: "Thiết kế infographic dọc “AI và tương lai ngành Du lịch – Công nghệ có thể thay thế con người không?” với thông điệp “Công nghệ hỗ trợ hành trình – con người tạo nên ký ức”.",
+                goal: "Giới thiệu các ứng dụng của AI trong du lịch, phân tích ưu điểm – hạn chế của công nghệ, làm rõ giá trị riêng của người lao động du lịch và thực hành quy trình sáng tạo có kiểm soát với AI.",
+                steps: [
+                    "Xây dựng cấu trúc infographic 6 khu vực: Tiêu đề, Ứng dụng AI, Ưu điểm, Hạn chế, Vai trò con người và Kết luận với thông điệp <em>“AI hỗ trợ hành trình – con người tạo nên ký ức”</em>.",
+                    "Dùng <strong>ChatGPT</strong> phác thảo nội dung chữ ngắn gọn, dễ hiểu; dùng <strong>Google Gemini</strong> đối chiếu ý tưởng và gợi ý trực quan.",
+                    "Dùng <strong>Canva AI</strong> tạo bản nháp bố cục dọc, sau đó tự kiểm tra lỗi chính tả tiếng Việt, độ tương phản, thứ tự đọc và bản quyền hình ảnh."
+                ],
+                takeaway: "AI tăng tốc mạnh mẽ ở khâu khởi tạo và dựng nháp, nhưng vai trò của con người chuyển sang định hướng, chọn lọc, biên tập và chịu trách nhiệm thẩm mỹ với sản phẩm cuối."
+            },
+            {
+                id: 6, num: "06", code: "Bài 6.4",
+                pdfName: "6.4. Sử dụng AI có trách nhiệm.pdf",
+                shortLabel: "Đạo đức AI", tilt: "1.5deg", status: "Hoàn thành",
+                statusColor: "bg-primary text-white",
+                tools: "QĐ 3499 & Khung AI 6 miền USSH",
+                title: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu",
+                subtitle: "QĐ 3499/QĐ-ĐHQGHN & Bộ 6 nguyên tắc AI cá nhân",
+                summary: "Tìm hiểu Quyết định 3499/QĐ-ĐHQGHN (07/07/2025), Khung năng lực AI 6 miền của ĐH KHXH&NV (2025), đề cương bảo vệ thông tin cá nhân và 6 nguyên tắc AI.",
+                goal: "Nhận diện rõ ranh giới giữa hỗ trợ học thuật hợp lý và gian lận học thuật; xây dựng và thực thi 6 nguyên tắc cá nhân khi sử dụng AI nhằm bảo đảm trung thực, chính xác và an toàn dữ liệu.",
+                steps: [
+                    "Nghiên cứu <strong>Quyết định 3499/QĐ-ĐHQGHN ngày 07/07/2025</strong> và <strong>Khung năng lực AI 6 miền của Trường ĐH KHXH&amp;NV (2025)</strong>.",
+                    "Thực hành xây dựng đề cương bài thuyết trình <em>“Bảo vệ thông tin cá nhân khi học tập trên môi trường số”</em> bằng chuỗi 3 prompt và rà soát trùng lặp.",
+                    "Hoàn thiện infographic <em>“Sử dụng AI thông minh – Học tập có trách nhiệm”</em> và áp dụng bộ <strong>6 nguyên tắc cá nhân</strong>: Tư duy trước khi hỏi AI, Kiểm chứng, Minh bạch, Tôn trọng bản quyền, Bảo mật dữ liệu và Tuân thủ quy định môn học."
+                ],
+                takeaway: "AI là công cụ hỗ trợ, không phải người làm thay. Không đánh giá hiệu quả học tập chỉ bằng tốc độ hoàn thành mà cần chú trọng mức độ hiểu sâu và trách nhiệm cá nhân."
+            }
+        ];
+
+        let currentModalProjectId = 1;
+
+        async function downloadProjectPdf(projectId, event) {
+            if (event) event.stopPropagation();
+            const project = projectsData.find(p => p.id === projectId);
+            if (!project) return;
+
+            const sourcePath = PDF_SOURCES[projectId];
+            if (!sourcePath) {
+                showToast("Chưa cấu hình đường dẫn PDF gốc cho bài này.");
+                return;
+            }
+
+            const encodedUrl = encodeURI(sourcePath);
+
+            try {
+                showToast(`Đang tải về máy: ${project.pdfName}...`);
+                const res = await fetch(encodedUrl, { cache: "no-store" });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                const rawBlob = await res.blob();
+                const forceDownloadBlob = new Blob([rawBlob], { type: "application/octet-stream" });
+                const blobUrl = URL.createObjectURL(forceDownloadBlob);
+
+                const a = document.createElement("a");
+                a.href = blobUrl;
+                a.download = project.pdfName;
+                a.rel = "noopener";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                showToast(`Đã tải về máy: ${project.pdfName}`);
+            } catch (err) {
+                const fallbackLink = document.createElement("a");
+                fallbackLink.href = encodedUrl;
+                fallbackLink.download = project.pdfName;
+                document.body.appendChild(fallbackLink);
+                fallbackLink.click();
+                fallbackLink.remove();
+                showToast(`Đang yêu cầu tải tệp: ${sourcePath}`);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            const text = document.getElementById('toast-text');
+            text.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3500);
+        }
+
+        function renderTiltedStrip() {
+            const container = document.getElementById('tilted-competencies-grid');
+            container.innerHTML = projectsData.map(p => `
+                <button onclick="openProjectModal(${p.id})"
+                        style="transform: rotate(${p.tilt});"
+                        class="tilted-strip-card glass-card group text-left rounded-3xl p-6 flex flex-col justify-between min-h-[210px] w-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="font-mono text-2xl font-medium text-primary group-hover:text-accent transition">${p.num}</span>
+                        <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/80 border border-borderRose/80 text-ink/80">${p.code}</span>
+                    </div>
+                    <div>
+                        <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-1">${p.shortLabel}</div>
+                        <h3 class="font-display text-xl font-medium text-ink leading-snug mb-2">${p.title}</h3>
+                        <p class="text-xs text-ink/75 line-clamp-2">${p.subtitle}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function renderNumberedIndex(activeFilter = 'all') {
+            const container = document.getElementById('numbered-index-selector');
+            container.innerHTML = projectsData.map(p => {
+                const isActive = activeFilter === p.id;
+                return `
+                    <button onclick="filterProjects(${p.id})"
+                            class="index-item ${isActive ? 'is-active glass-card-strong border-primary' : 'text-ink/80 border-transparent hover:bg-white/60'} text-left p-3.5 rounded-2xl border">
+                        <div class="font-display text-3xl sm:text-4xl font-medium leading-none mb-1">${p.num}</div>
+                        <div class="font-mono text-[11px] uppercase tracking-wider truncate">${p.shortLabel}</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderProjectsGrid(filterId = 'all') {
+            const container = document.getElementById('projects-grid');
+            const filtered = filterId === 'all' ? projectsData : projectsData.filter(p => p.id === filterId);
+
+            container.innerHTML = filtered.map(p => `
+                <article onclick="openProjectModal(${p.id})"
+                         class="glass-card group cursor-pointer rounded-3xl p-6 hover:border-primary hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-xs font-semibold text-primary">${p.num} · ${p.code}</span>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded-full ${p.statusColor}">${p.status}</span>
+                        </div>
+                        <h3 class="font-display text-2xl font-medium text-ink leading-snug mb-2 group-hover:text-primary transition">${p.title}</h3>
+                        <p class="text-sm text-ink/80 leading-relaxed mb-4">${p.summary}</p>
+                    </div>
+
+                    <div class="space-y-3 pt-3 border-t border-borderRose/70">
+                        <div class="bg-white/75 backdrop-blur-sm rounded-2xl p-3 border border-white/90 shadow-sm flex flex-col gap-2" onclick="event.stopPropagation()">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-primary font-semibold flex items-center gap-1.5">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                    Sản phẩm đính kèm (PDF)
+                                </span>
+                            </div>
+                            <div class="text-xs text-ink/90 font-medium truncate" title="${p.pdfName}">${p.pdfName}</div>
+                            <button onclick="downloadProjectPdf(${p.id}, event)"
+                                    class="w-full py-1.5 px-3 rounded-xl bg-primary text-white hover:bg-ink text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <span>Tải file PDF ↓</span>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs font-medium text-ink/80 group-hover:text-primary transition pt-1">
+                            <span class="font-mono truncate pr-2">${p.tools}</span>
+                            <span class="shrink-0 inline-flex items-center gap-1">
+                                Xem chi tiết
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderMatrixTable() {
+            const tbody = document.getElementById('matrix-table-body');
+            tbody.innerHTML = projectsData.map(p => `
+                <tr class="hover:bg-white/60 transition">
+                    <td class="py-3.5 pr-4 font-mono text-xs font-semibold text-primary whitespace-nowrap cursor-pointer" onclick="openProjectModal(${p.id})">${p.code}</td>
+                    <td class="py-3.5 pr-4 font-medium text-ink cursor-pointer" onclick="openProjectModal(${p.id})">${p.shortLabel}</td>
+                    <td class="py-3.5 pr-4 text-xs text-ink/85 cursor-pointer" onclick="openProjectModal(${p.id})">${p.summary}</td>
+                    <td class="py-3.5 text-right whitespace-nowrap">
+                        <button onclick="downloadProjectPdf(${p.id}, event)" class="font-mono text-[11px] px-3 py-1 rounded-full bg-white/80 border border-borderRose text-primary hover:bg-primary hover:text-white transition shadow-sm">
+                            PDF ↓
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const activePanel = document.getElementById(`tab-${tabName}`);
+            if (activePanel) activePanel.classList.add('active');
+
+            document.querySelectorAll('.nav-pill').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabName;
+                if (isTarget) {
+                    btn.classList.add('bg-primary', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-ink/80', 'hover:text-primary');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-ink/80', 'hover:text-primary');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(observeRevealElements, 80);
+        }
+
+        function filterProjects(filterId) {
+            renderNumberedIndex(filterId);
+            renderProjectsGrid(filterId);
+            const allBtn = document.getElementById('btn-filter-all');
+            if (filterId === 'all') {
+                allBtn.className = 'self-start md:self-auto px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider bg-primary text-white transition hover:bg-ink shadow-sm';
+            } else {
+                allBtn.className = 'self-start md:self-auto px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider bg-white/75 text-ink border border-borderRose transition hover:bg-primary hover:text-white shadow-sm';
+            }
+        }
+
+        function openProjectModal(projectId) {
+            currentModalProjectId = projectId;
+            const p = projectsData.find(item => item.id === projectId);
+            if (!p) return;
+
+            document.getElementById('modal-index').textContent = p.num;
+            document.getElementById('modal-code').textContent = `${p.code} · ${p.shortLabel}`;
+
+            const stepsHtml = p.steps.map((step, idx) => `
+                <li class="flex items-start gap-3">
+                    <span class="font-mono text-[11px] font-semibold w-6 h-6 rounded-full bg-white text-primary flex items-center justify-center shrink-0 mt-0.5 border border-borderRose shadow-sm">${idx + 1}</span>
+                    <span class="text-sm sm:text-base text-ink/90 leading-relaxed">${step}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-body').innerHTML = `
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="font-mono text-xs px-3 py-1 rounded-full ${p.statusColor}">${p.status}</span>
+                        <span class="font-mono text-xs px-3 py-1 rounded-full bg-white/85 text-ink/85 border border-borderRose">${p.tools}</span>
+                    </div>
+                    <h2 id="modal-title" class="font-display text-3xl sm:text-4xl font-medium text-ink leading-tight mb-2">${p.title}</h2>
+                    <p class="text-base sm:text-lg text-primary font-medium">${p.subtitle}</p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-2xl bg-white border border-borderRose text-primary flex items-center justify-center shrink-0 shadow-sm">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-mono text-[11px] uppercase tracking-wider text-primary font-semibold mb-0.5">Sản phẩm đính kèm (PDF)</div>
+                            <div class="text-sm font-semibold text-ink truncate" title="${p.pdfName}">${p.pdfName}</div>
+                        </div>
+                    </div>
+                    <button onclick="downloadProjectPdf(${p.id}, event)"
+                            class="shrink-0 px-5 py-2.5 rounded-full bg-primary text-white hover:bg-ink text-xs sm:text-sm font-semibold transition shadow-sm">
+                        Tải file PDF ↓
+                    </button>
+                </div>
+
+                <div class="sticky-stack-card glass-card rounded-3xl p-6 shadow-sm">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        <h3 class="font-mono text-xs uppercase tracking-widest text-primary font-semibold">01 · Mục tiêu bài học</h3>
+                    </div>
+                    <p class="text-sm sm:text-base text-ink/90 leading-relaxed">${p.goal}</p>
+                </div>
+
+                <div class="sticky-stack-card bg-white/85 backdrop-blur-md rounded-3xl p-6 border border-borderRose shadow-sm">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                        <h3 class="font-mono text-xs uppercase tracking-widest text-primary font-semibold">02 · Các bước thực hiện &amp; Nội dung chi tiết</h3>
+                    </div>
+                    <ul class="space-y-3.5">${stepsHtml}</ul>
+                </div>
+
+                <div class="sticky-stack-card bg-primary text-white rounded-3xl p-6 shadow-md border border-white/20">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-surface"></span>
+                        <h3 class="font-mono text-xs uppercase tracking-widest text-white/90 font-semibold">03 · Tổng kết &amp; Bài học cốt lõi</h3>
+                    </div>
+                    <p class="text-sm sm:text-base text-white/95 leading-relaxed">${p.takeaway}</p>
+                </div>
+            `;
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('modal-body').scrollTop = 0;
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function navigateModal(direction) {
+            let nextId = currentModalProjectId + direction;
+            if (nextId < 1) nextId = projectsData.length;
+            if (nextId > projectsData.length) nextId = 1;
+            openProjectModal(nextId);
+        }
+
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            const modalOpen = !document.getElementById('project-modal').classList.contains('hidden');
+            if (!modalOpen) return;
+            if (e.key === 'Escape') closeProjectModal();
+            if (e.key === 'ArrowLeft') navigateModal(-1);
+            if (e.key === 'ArrowRight') navigateModal(1);
+        });
+
+        function observeRevealElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-blur').forEach(el => {
+                el.classList.remove('is-visible');
+                observer.observe(el);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTiltedStrip();
+            renderNumberedIndex('all');
+            renderProjectsGrid('all');
+            renderMatrixTable();
+            observeRevealElements();
+        });
+    </script>
+</body>
+</html>
